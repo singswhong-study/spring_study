@@ -1,0 +1,26 @@
+1. Aop. Aspect-Oriented Programming
+    - 여러 모듈에 공통적으로 들어가는 기능을 분리, 모듈화
+    - 코드 밀집도--, 유지보수성++
+    - logging, 보안, 성능측정, 트랜잭션 등
+
+    1) aspect : 횡단 관심사 모듈화 단위.
+        - 여러 advice, pointcut 를 한데 묵어둠.
+
+    2) advice : 특정 join point(실행지점) 에서 수행해야 하는 작업.
+        - @Before           : join point 메서드 실행 전
+        - @AfterReturning   : 메서드가 성공적으로 리턴된 후
+        - @AfterThrowing    : 메서드 예외 발생시
+        - @After            : 메서드 실행 후
+        - @Around           : 메서드 전, 후. 메서드 실행자체를 제어 가능.
+
+    3) join point : 애플리케이션 실행 지점.
+    4) pointcut : 어드바이스가 실제로 적용될 지점의 표식. "어디에 적용?"
+    5) target object : aspect 가 적용될 객체(bean)
+    6) proxy : aspect 가 적용될 때 실제 타겟 대신 생성되는 객체. 프록시객체로 타겟에 접근 후 프록시가 advice를 중간에 실행.
+    7) weaving : aspect 를 핵심코드에 적용하는 과정. aop는 런타임에 프록시를 통해 위빙 수행
+
+    8) @Around 어드바이스
+        - ProceedingJoinPoint.proceed()를 호출하여 실제 타겟 메서드를 실행
+        - proceed() 호출 전후로 로직을 추가가능
+        - proceed()의 반환값을 조작하거나, 예외처리 가능
+        - 메서드 실행 자체를 생략하거나 다른 결과를 반환할 수도 있다.

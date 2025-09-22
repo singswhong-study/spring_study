@@ -1,0 +1,32 @@
+1. Spring Container
+    1) 스프링 어플리케이션의 객체(Bean) 들을 생성, 설정, 관리하는 역할.
+        - IoC, DI의 핵심
+
+    2) 하는일
+        - 객체 생성 및 관리
+        - 의존성 주입
+        - 객체 생명주기 관리
+        - 설정 정보 로드 : XML, Annotaion, Java Code 등. 설정정보들로 객체 구성
+
+    3) 인터페이스
+        - BeanFactory : 가장 기본 인터페이스. 빈을 지연로딩. getBean()할때.
+        - ApplicationContext : BeanFactory를 상속받은 인터페이스.
+            빈 즉시로딩. 컨테이너 시작 시 모든 싱글톤 빈을 미리 생성
+
+2. Bean
+    1) 스프링 컨테이너가 관리하는 자바 객체
+    2) 등록방법
+        - 컴포넌트 스캔(Component Scan)과 자동 의존성 주입 (@Component, @Service, @Repository, @Controller, @Autowired)
+        - Java 코드를 이용한 직접 등록 (@Configuration, @Bean)
+        - XML 을 사용한 등록. DI 지시자.
+    3) Bean Scope
+        - 기본적으로 싱글톤.
+        - 필요에따라 다른 스코프 지정 가능
+            (1) singleton (기본값): 스프링 컨테이너 당 하나의 객체 인스턴스만 존재
+            (2) prototype: 빈을 요청할 때마다 항상 새로운 객체 인스턴스를 생성
+            (3) request: 웹 애플리케이션에서 하나의 HTTP 요청이 처리되는 동안만 객체 인스턴스가 유지
+            (4) session: 웹 애플리케이션에서 하나의 HTTP 세션이 유지되는 동안만 객체 인스턴스가 유지
+            (5) application: 웹 애플리케이션의 ServletContext 생명 주기와 동일하게 유지
+
+        => @Scope("protoType") 등으로 지정.
+        
