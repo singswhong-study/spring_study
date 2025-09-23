@@ -17,4 +17,25 @@
     3) 단점
         - 반복적인 SQL 작성: 도메인 모델에서는 엔티티와 테이블의 매핑을 수동으로 매번 처리해줘야함
         - 객체-관계 매핑 부족 : 객체지향적인 개발과 관계지향적인 디비모델의 패러다임 불일치.
-        
+
+2. Spring Data JPA(Java Persistence API)
+    - ORM(Object-Relational Mapping) 기술
+    - JPA 위에 Repository 패턴을 적용하여 CRUD를 인터페이스만으로 접근가능하게함.
+
+    1) 특징
+        - Repository 인터페이스 : JpaRepository 등을 상속받는 것만으로 기본적은 CRUD 자동제공
+        - 메서드 이름 기반 쿼리 : findBy이름And나이(이름, 나이)
+        - @Query 어노테이션 : JPQL이나 NAtiveSQL 쿼리사용가능
+        - 페이징 및 Sort 쉽게 구현
+        - Lazy Loading, Eager Loading 등으로 유연한 설정 가능
+
+    2) 장점
+        - 반복적인 코드--, 생산성++
+        - 유지보수 용이
+        - 객체-관계 패러다임 불일치 해결
+
+    3) 단점
+        - 러닝커브+++
+        - 복잡한 쿼리사용은 연관관계 등의 문제가 있어서 어려울 가능성++
+        - N+1등의 성능문제. => FetchJoin, BatchSize, NativeQuery Or Mybatis 로 해결 필요.
+
