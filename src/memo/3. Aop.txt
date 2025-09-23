@@ -4,7 +4,7 @@
     - logging, 보안, 성능측정, 트랜잭션 등
 
     1) aspect : 횡단 관심사 모듈화 단위.
-        - 여러 advice, pointcut 를 한데 묵어둠.
+        - 여러 advice, pointcut 를 한데 묶어둠.
 
     2) advice : 특정 join point(실행지점) 에서 수행해야 하는 작업.
         - @Before           : join point 메서드 실행 전

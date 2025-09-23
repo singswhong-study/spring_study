@@ -1,0 +1,20 @@
+데이터 접근기술. Spring JDBC, Spring Data JPA
+
+1. Spring JDBC : Java Database Connectivity
+    - connection open/close, statement 생성, ResultSet 처리, 예외처리 등을 템플릿 패턴을 통해 추상화
+    - 개발자가 비즈니스 로직에 더 집중할 수 있도록.
+
+    1) 특징
+        - JdbcTemplate: 개발자는 SQL만 작성, 커넥션관리,statement 및 ResultSet, 트랜잭션, 예외 등을 자동으로 수행
+        - 다양한 DataSource 지원
+        - SQLException 을 통해 스프링에서 데이터베이스 벤더의 독립적인 예외처리 가능
+
+    2) 장점
+        - 간단함. 직관적임.
+        - ORM 기술에 비해 비교적 적은 오버헤드
+        - 러닝커브 --
+
+    3) 단점
+        - 반복적인 SQL 작성: 도메인 모델에서는 엔티티와 테이블의 매핑을 수동으로 매번 처리해줘야함
+        - 객체-관계 매핑 부족 : 객체지향적인 개발과 관계지향적인 디비모델의 패러다임 불일치.
+        

@@ -1,0 +1,54 @@
+1. MVC (Model-View-Controller)
+    1) 스프링 프레임워크의 핵심모듈. 웹 요청을 효율적으로 처리하기 위한 디자인패턴을 기반으로 구축
+    2) 사용자 인터페이스를 비즈니스 로직으로부터 분리하여 개발과 유지보수를 용이하게 하기위해
+        (1) Model
+            - 애플리케이션의 데이터와 비즈니스 로직을 담당
+            - View에 표시될 데이터를 제공. 컨트롤로러 요청을 받음
+            - 도메인객체 + 서비스계층이 포함된 영역
+
+        (2) View
+            - Model 이 가진 데이터를 시각적으로 보여줌
+            - Ui 를 담당. Html, Thymeleaf, VueJs 같은 프론트 프레임워크  등
+            - 모델의 변경에따라 업데이트 됨
+
+        (3) Controller
+            - 사용자의 요청을 받아 적절한 Model 호출, 결과를 보여줄 View를 선택.
+
+    3) 핵심 동작 흐름 : "DispatcherServlet" 을 중심으로 동작.
+        (1) DispatcherServlet (프론트 컨트롤러)
+            - 모든 웹 요청을 가장 먼저 받음
+            - 요청을 적절한 handler(컨트롤러) 에게 Dispatch 하는 역할
+            - 빈관리, DI등을 수행.
+
+        (2) HandlerMapping
+            - DispatcherServlet 에서 요청을 받으면 URL 기반으로 handler(컨트롤러)를 찾아서 Dispatcher에 반환
+            - @RequestMapping 등의 어노테이션이 붙은 컨트롤러를 탐색
+
+        (4) Controller (대상 Handler)
+            - HandlerMapping이 찾은 요청처리자
+            - @Controller 가 붙은놈들
+            - Service를 호출하여 로직처리, 결과를 어떤 뷰로 보여줄지 결정하고 ModelAndView 객체 또는 '논리' 뷰네임을 Dispatcher에
+
+        (5) HandlerAdapter - 컨트롤러 실행
+            - DispatcherServlet이 찾은 컨트롤러를 직접실행하지 않고 Adapter에게 위임
+
+        (6) ModelAndView 반환
+            - 컨트롤러가 반환할 객체. 모델과 뷰를 함께 가지고 있음.
+            - 해당 내용을 DispatcherServlet 에게 반환.
+
+        (7) ViewResolver
+            - DispatcherServlet 은 컨트롤러가 반환한 '논리' 뷰 이름을 실제 리소스로 변환하게함.
+            - jsp, thymeleaf 등
+
+        (8) View - 렌더링
+            - viewResolver가 반환한 실제 뷰
+            - 모델에서 받은 데이터를 사용 html페이지 렌더링
+
+        (9) 응답
+            - DispatcherServlet 이 View가 렌더링 한 html을 최종적으로 클라이언트에 반환
+
+
+2. 그럼 클라리언트 요청 시 WebContext는 어떤 흐름?
+    - client -> Web Context#[ Filter -> Spring Context#[ DispatcherServlet -> Interceptor -> Controller ]
+    - 클라이언트 요청이 웹컨텍스트의 filter를 타고, 웹컨텍스트 내부에 있는 스프링컨텍스트의 디스패쳐 -> 인터셉터 -> 컨트롤러 의 흐름으로 제어
+
