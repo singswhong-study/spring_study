@@ -5,7 +5,3 @@
 4. 스프링 MVC (Model-View-Controller)
 5. 데이터 접근 기술 (Spring JDBC, Spring Data JPA)
 6. 트랜잭션 관리
-7. 스프링 부트(Spring Boot) 소개 및 활용
-8. RESTful API 개발
-9. 스프링 시큐리티 (Spring Security)
-10. 테스트 (Spring Test)
