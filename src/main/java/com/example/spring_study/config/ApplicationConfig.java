@@ -11,7 +11,10 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
+import javax.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 import java.util.Properties;
 
@@ -22,6 +25,7 @@ import java.util.Properties;
 @ComponentScan(basePackages = {"com.example.spring_study"})
 @EnableAspectJAutoProxy // 스프링 AOP 프록시를 활성화
 @EnableJpaRepositories(basePackages = "com.example.spring_study.repository") //jpa repo 빈등록을 위해
+@EnableTransactionManagement //트랜잭션 프록시 활성화
 public class ApplicationConfig {
     // 여기에 추가적인 빈 설정
 
@@ -61,4 +65,9 @@ public class ApplicationConfig {
     public JpaTransactionManager transactionManager(LocalContainerEntityManagerFactoryBean emf) {
         return new JpaTransactionManager(emf.getObject());
     }
+//
+//    @Bean
+//    public PlatformTransactionManager transactionManager(EntityManagerFactory emf) {
+//        return new JpaTransactionManager(emf); // JPA 사용시
+//    }
 }

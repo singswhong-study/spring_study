@@ -5,15 +5,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
+import java.sql.Timestamp;
 
 @Entity
 @Getter
 @ToString
 @NoArgsConstructor
+@Table(name = "customer2")
 public class Customer {
 
     @Id
@@ -21,5 +20,12 @@ public class Customer {
     private Long id;
 
     private String name;
+
+    private Long regdate;
+
+    public Customer(String name, Long regdate){
+        this.name = name;
+        this.regdate = regdate;
+    }
 
 }
